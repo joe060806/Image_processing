@@ -2,7 +2,9 @@
 
 免安裝、用瀏覽器就能操作的互動式數位影像處理教學平台。設計理念參考教學軟體 VCDemo：參數即時調整、中間過程視覺化、處理前後並排對照。
 
-**▶ 線上執行：** 部署中，完成後補上網址
+**▶ 線上執行：** https://image-processing-teaching-joe060806.streamlit.app
+
+**📄 說明與操作文件：** [PDF](docs/Image_processing_manual.pdf)
 
 ## 五大模組
 
