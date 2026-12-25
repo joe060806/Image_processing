@@ -300,7 +300,7 @@ def module_padding(img, panel):
     if pad == same:
         st.success(f"P = (K − 1) / 2 = {same}，輸出與輸入同尺寸（same convolution）。")
     else:
-        st.info(f"目前輸出{'縮小' if pad < same else '放大'}了。若要維持原尺寸，請將 P 設為　(K − 1) / 2 = {same}。")
+        st.info(f"目前輸出{'縮小' if pad < same else '放大'}了。若要維持原尺寸，請將 P 設為 (K − 1) / 2 = {same}。")
     outside = np.mean((raw < 0) | (raw > 255)) * 100
     if outside > 0.005:
         st.caption(f"有 {outside:.1f}% 的像素超出 0–255："
@@ -324,7 +324,7 @@ def module_padding(img, panel):
 
 
 # ======================================================================
-# 模組 3：預設　Kernel 濾波器庫
+# 模組 3：預設 Kernel 濾波器庫
 # ======================================================================
 KERNEL_NOTES = {
     "均值模糊": "每個鄰居權重相同，能抑制雜訊，但邊緣也會變糊。",
@@ -552,7 +552,7 @@ $$\mathrm{PSNR}=10\log_{10}\frac{255^2}{\mathrm{MSE}}$$
 MODULES = {
     "1. 捲積基礎與單步示範": (1, "移動 3×3 視窗，看每個輸出像素如何由「像素 × 權重」加總而來。", module_convolution, 1),
     "2. 影像矩陣邊界與數值處理": (2, "比較不同 Padding 在影像邊緣造成的差異，以及矩陣維度如何改變。", module_padding, 0),
-    "3. 預設　Kernel 濾波器庫": (3, "切換六種經典濾波器，觀察權重、結果與直方圖的關係。", module_filters, 2),
+    "3. 預設 Kernel 濾波器庫": (3, "切換六種經典濾波器，觀察權重、結果與直方圖的關係。", module_filters, 2),
     "4. 霍夫變換直線偵測": (4, "從邊緣點投票到找出直線，完整呈現三個階段。", module_hough, 2),
     "5. 數位浮水印與強健性測試": (5, "把浮水印藏進影像，再用壓縮與雜訊測試它能否存活。", module_watermark, 0),
 }
