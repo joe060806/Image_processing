@@ -287,7 +287,7 @@ def module_padding(img, panel):
     h, w = gray.shape
     c1, c2, c3 = st.columns(3)
     show(c1, gray, "① 原圖（灰階）", f"{w}×{h}")
-    show(c2, padded, f"② {mode} 填充後", f"{padded.shape[1]}×{padded.shape[0]}")
+    show(c2, padded, f"②　{mode} 填充後", f"{padded.shape[1]}×{padded.shape[0]}")
     show(c3, out, "③ 運算結果", f"{out.shape[1]}×{out.shape[0]}")
 
     st.subheader("矩陣維度變化")
@@ -300,7 +300,7 @@ def module_padding(img, panel):
     if pad == same:
         st.success(f"P = (K − 1) / 2 = {same}，輸出與輸入同尺寸（same convolution）。")
     else:
-        st.info(f"目前輸出{'縮小' if pad < same else '放大'}了。若要維持原尺寸，請將 P 設為 (K − 1) / 2 = {same}。")
+        st.info(f"目前輸出{'縮小' if pad < same else '放大'}了。若要維持原尺寸，請將 P 設為　(K − 1) / 2 = {same}。")
     outside = np.mean((raw < 0) | (raw > 255)) * 100
     if outside > 0.005:
         st.caption(f"有 {outside:.1f}% 的像素超出 0–255："
@@ -324,7 +324,7 @@ def module_padding(img, panel):
 
 
 # ======================================================================
-# 模組 3：預設 Kernel 濾波器庫
+# 模組 3：預設　Kernel 濾波器庫
 # ======================================================================
 KERNEL_NOTES = {
     "均值模糊": "每個鄰居權重相同，能抑制雜訊，但邊緣也會變糊。",
@@ -353,7 +353,7 @@ def module_filters(img, panel):
     st.info(KERNEL_NOTES[name], icon="💡")
     c1, c2, c3 = st.columns(3)
     show(c1, src, "① 原圖")
-    c2.markdown("**② Kernel 權重熱力圖**")
+    c2.markdown("**②　Kernel 權重熱力圖**")
     c2.pyplot(kernel_heatmap(kernel), width="stretch")
     c2.caption(f"權重總和 = {kernel.sum():.4g}（{'0：平坦區域輸出為 0' if signed else '1：整體亮度不變'}）")
     show(c3, out, "③ 濾波結果", "取絕對值並正規化到 0–255" if signed else None)
@@ -389,8 +389,8 @@ def module_hough(img, panel):
     result = hl.draw_segments(img, segments)
 
     c1, c2, c3 = st.columns(3)
-    show(c1, edges, "① Canny 邊緣圖", f"共 {np.count_nonzero(edges):,} 個邊緣點參與投票")
-    c2.markdown("**② (ρ, θ) 參數空間投票**")
+    show(c1, edges, "①　Canny 邊緣圖", f"共 {np.count_nonzero(edges):,} 個邊緣點參與投票")
+    c2.markdown("**②　(ρ, θ) 參數空間投票**")
     c2.pyplot(accumulator_figure(acc, rhos, thetas, peaks), width="stretch")
     c2.caption("圓圈為超過門檻的峰值，每個峰值對應一條直線")
     show(c3, result, "③ 原圖疊加偵測直線", f"偵測到 {len(segments)} 條線段")
@@ -552,7 +552,7 @@ $$\mathrm{PSNR}=10\log_{10}\frac{255^2}{\mathrm{MSE}}$$
 MODULES = {
     "1. 捲積基礎與單步示範": (1, "移動 3×3 視窗，看每個輸出像素如何由「像素 × 權重」加總而來。", module_convolution, 1),
     "2. 影像矩陣邊界與數值處理": (2, "比較不同 Padding 在影像邊緣造成的差異，以及矩陣維度如何改變。", module_padding, 0),
-    "3. 預設 Kernel 濾波器庫": (3, "切換六種經典濾波器，觀察權重、結果與直方圖的關係。", module_filters, 2),
+    "3. 預設　Kernel 濾波器庫": (3, "切換六種經典濾波器，觀察權重、結果與直方圖的關係。", module_filters, 2),
     "4. 霍夫變換直線偵測": (4, "從邊緣點投票到找出直線，完整呈現三個階段。", module_hough, 2),
     "5. 數位浮水印與強健性測試": (5, "把浮水印藏進影像，再用壓縮與雜訊測試它能否存活。", module_watermark, 0),
 }
